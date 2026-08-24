@@ -4,7 +4,7 @@ Tags: hreflang, seo, multilingual, alternate, navigation
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,9 @@ Yes. The plugin can be network-activated or activated per site; each site manage
 1. Sidebar panel in the block editor
 
 == Changelog ==
+
+= 1.3.0 =
+* Remove local de_DE translation files from the repository; translations are now maintained on translate.wordpress.org.
 
 = 1.2.0 =
 * Fix broken readme short description caused by literal `<head>` markup being stripped by wp.org.
