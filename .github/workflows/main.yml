@@ -20,5 +20,5 @@ jobs:
       # deploy to an SVN repo that doesn't exist. Flip to true once the
       # initial wp.org submission is approved and SVN_USERNAME/SVN_PASSWORD
       # secrets are set on this repo.
-      deploy: false
+      deploy: true
     secrets: inherit
