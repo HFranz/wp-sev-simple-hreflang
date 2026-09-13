@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0F6E5C"/>
+    </linearGradient>
+    <linearGradient id="tagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D9F2EC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="128" height="128" rx="22" fill="url(#bg)"/>
+
+  <!-- Globe -->
+  <g transform="translate(64,58)" fill="none" stroke="#EAF6F3" stroke-width="2.6" opacity="0.9">
+    <circle r="30"/>
+    <ellipse rx="13" ry="30"/>
+    <ellipse rx="30" ry="13"/>
+    <line x1="-30" y1="0" x2="30" y2="0"/>
+  </g>
+
+  <!-- Two language tags linked, representing hreflang -->
+  <g>
+    <!-- left tag -->
+    <g transform="translate(20,88) rotate(-8)">
+      <path d="M0 0 H26 L34 8 L26 16 H0 Z" fill="url(#tagGrad)" stroke="#0F6E5C" stroke-width="1.5"/>
+      <circle cx="8" cy="8" r="2.6" fill="#0F6E5C"/>
+      <text x="16" y="12" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#0F6E5C" text-anchor="middle">EN</text>
+    </g>
+    <!-- right tag -->
+    <g transform="translate(74,88) rotate(8)">
+      <path d="M34 0 H8 L0 8 L8 16 H34 Z" fill="url(#tagGrad)" stroke="#0F6E5C" stroke-width="1.5"/>
+      <circle cx="26" cy="8" r="2.6" fill="#0F6E5C"/>
+      <text x="18" y="12" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#0F6E5C" text-anchor="middle">DE</text>
+    </g>
+    <!-- link between tags -->
+    <path d="M54 96 L74 96" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="64" cy="96" r="5" fill="#FFC857"/>
+  </g>
+</svg>

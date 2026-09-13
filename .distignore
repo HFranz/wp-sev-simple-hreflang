@@ -5,6 +5,7 @@
 .distignore
 .idea
 .DS_Store
+.wordpress-org
 assets-mockup
 tests
 vendor

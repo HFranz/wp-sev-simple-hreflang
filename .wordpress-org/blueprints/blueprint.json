@@ -1,0 +1,25 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"preferredVersions": {
+		"php": "latest",
+		"wp": "latest"
+	},
+	"landingPage": "/",
+    "login": true,
+	"plugins": [
+		"sev-simple-hreflang"
+	],
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "SEV Simple hreflang — Demo",
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\nfunction sevmatic_demo_heading_block( $text ) {\n\t$text = esc_html( $text );\n\n\treturn \"<!-- wp:heading {\\\"level\\\":3} -->\\n<h3 class=\\\"wp-block-heading\\\">$text</h3>\\n<!-- /wp:heading -->\";\n}\n\nfunction sevmatic_demo_nav_block( $heading, $hreflang, $label, $icon ) {\n\t$attrs = wp_json_encode(\n\t\tarray(\n\t\t\t'hreflang' => $hreflang,\n\t\t\t'label'    => $label,\n\t\t\t'icon'     => $icon,\n\t\t),\n\t\tJSON_UNESCAPED_UNICODE\n\t);\n\n\treturn sevmatic_demo_heading_block( $heading ) . \"\\n\\n<!-- wp:navigation {\\\"overlayMenu\\\":\\\"never\\\"} -->\\n<!-- wp:sev-simple-hreflang/language-link $attrs /-->\\n<!-- /wp:navigation -->\";\n}\n\n$home_id = wp_insert_post(\n\twp_slash(\n\t\tarray(\n\t\t\t'post_title'   => 'Home',\n\t\t\t'post_name'    => 'home',\n\t\t\t'post_type'    => 'page',\n\t\t\t'post_status'  => 'publish',\n\t\t\t'post_content' => \"<!-- wp:paragraph -->\\n<p>Welcome! This is the English homepage.</p>\\n<!-- /wp:paragraph -->\\n\\n\" . sevmatic_demo_nav_block( 'hreflang Language Link block (only shown when a matching alternate exists):', 'de-DE', 'Deutsch', '🇩🇪' ),\n\t\t)\n\t)\n);\n\n$de_id = wp_insert_post(\n\twp_slash(\n\t\tarray(\n\t\t\t'post_title'   => 'Startseite',\n\t\t\t'post_name'    => 'de',\n\t\t\t'post_type'    => 'page',\n\t\t\t'post_status'  => 'publish',\n\t\t\t'post_content' => \"<!-- wp:paragraph -->\\n<p>Willkommen! Dies ist die deutsche Startseite.</p>\\n<!-- /wp:paragraph -->\\n\\n\" . sevmatic_demo_nav_block( 'Sprachlink-Block \\\"hreflang Language Link\\\" (nur sichtbar bei passender Alternative):', 'en-US', 'English', '🇬🇧' ),\n\t\t)\n\t)\n);\n\nupdate_post_meta(\n\t$home_id,\n\t'hreflang_alternates',\n\tarray(\n\t\tarray(\n\t\t\t'hreflang' => 'de-DE',\n\t\t\t'href'     => get_permalink( $de_id ),\n\t\t),\n\t)\n);\n\nupdate_post_meta(\n\t$de_id,\n\t'hreflang_alternates',\n\tarray(\n\t\tarray(\n\t\t\t'hreflang' => 'en-US',\n\t\t\t'href'     => get_permalink( $home_id ),\n\t\t),\n\t)\n);\n\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $home_id );\n\nflush_rewrite_rules();\n"
+		}
+	]
+}
