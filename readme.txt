@@ -65,7 +65,8 @@ Yes. The plugin can be network-activated or activated per site; each site manage
 
 == Screenshots ==
 
-1. Sidebar panel in the block editor
+1. Sidebar panel in the block editor, with the hreflang alternates for a page.
+2. The "hreflang Language Link" block in the block inserter, ready to be added to the Navigation block.
 
 == Changelog ==
 
