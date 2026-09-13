@@ -1,12 +1,12 @@
-name: Plugin asset/readme update
+name: Plugin asset update
 
 on:
   push:
     branches:
       - main
     paths:
-      - readme.txt
       - .wordpress-org/**
+  workflow_dispatch:
 
 jobs:
   update:
