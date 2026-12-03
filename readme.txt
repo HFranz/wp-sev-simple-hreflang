@@ -18,14 +18,6 @@ Simple hreflang makes your multilingual WordPress website ready for internationa
 
 For each page, post, and category, you enter its alternate-language versions — as many as you need, each as an hreflang code and URL (e.g. `en-US` and `https://example.com/en/about/`). Simple hreflang then outputs them as `<link rel="alternate" hreflang="…">` tags in the `<head>` of that page, including the self-referencing link to the page itself that Google recommends.
 
-**Why no block for the hreflang tags themselves?**
-
-hreflang annotations are only evaluated by search engines in the `<head>` (or via HTTP header or sitemap), not in the visible page content. A block inserted into the content would end up in the `<body>` and simply be ignored. That's why this plugin deliberately uses post/term meta for the hreflang data itself, instead of a block.
-
-**Language Link block for the Navigation block**
-
-Your visitors benefit from the same data: for block themes, the plugin adds a "hreflang Language Link" block that can be inserted inside the Navigation block. Set the target language (e.g. `en-US`) and the block links to the current page's hreflang alternate for that language. If the current page has no matching alternate, the menu item is left out of the navigation entirely — not just hidden.
-
 **Features**
 
 * Sidebar panel in the block editor for pages and posts.
@@ -34,6 +26,14 @@ Your visitors benefit from the same data: for block themes, the plugin adds a "h
 * Automatic self-referencing hreflang link, based on the site's language.
 * Language Link block for the Navigation block, shown only where a translation exists.
 * No settings, no external calls — just activate it.
+
+**Why no block for the hreflang tags themselves?**
+
+hreflang annotations are only evaluated by search engines in the `<head>` (or via HTTP header or sitemap), not in the visible page content. A block inserted into the content would end up in the `<body>` and simply be ignored. That's why this plugin deliberately uses post/term meta for the hreflang data itself, instead of a block.
+
+**Language Link block for the Navigation block**
+
+Your visitors benefit from the same data: for block themes, the plugin adds a "hreflang Language Link" block that can be inserted inside the Navigation block. Set the target language (e.g. `en-US`) and the block links to the current page's hreflang alternate for that language. If the current page has no matching alternate, the menu item is left out of the navigation entirely — not just hidden.
 
 **Multisite**
 
