@@ -18,7 +18,7 @@ add_filter(
 		$links[] = sprintf(
 			'<a href="%s" target="_blank" aria-label="%s" style="vertical-align:text-bottom;">%s</a>',
 			esc_url( 'https://wordpress.org/support/plugin/sev-simple-hreflang/reviews/#new-post' ),
-			esc_attr__( 'Rate SEV Simple hreflang', 'sev-simple-hreflang' ),
+			esc_attr__( 'Rate Simple hreflang', 'sev-simple-hreflang' ),
 			str_repeat( '<span class="dashicons dashicons-star-filled" style="font-size:16px;width:16px;height:16px;color:#ffb900;"></span>', 5 )
 		);
 

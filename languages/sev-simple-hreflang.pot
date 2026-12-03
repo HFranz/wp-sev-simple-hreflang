@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SEV Simple hreflang 1.4.0\n"
+"Project-Id-Version: Simple hreflang 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sev-simple-hreflang\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: sev-simple-hreflang.php
-msgid "SEV Simple hreflang"
+msgid "Simple hreflang"
 msgstr ""
 
 #. Description of the plugin
@@ -35,7 +35,7 @@ msgid "https://sevmatic.com"
 msgstr ""
 
 #: includes/admin.php:21
-msgid "Rate SEV Simple hreflang"
+msgid "Rate Simple hreflang"
 msgstr ""
 
 #: includes/admin.php:28

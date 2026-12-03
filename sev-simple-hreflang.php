@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       SEV Simple hreflang
+ * Plugin Name:       Simple hreflang
  * Description:       Adds hreflang alternates for pages, posts, and categories, outputs them as <link rel="alternate"> in <head> including a self-referencing link, and offers a Language Link block for the Navigation block.
  * Version:           1.4.0
  * Requires at least: 6.0

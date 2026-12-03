@@ -1,4 +1,4 @@
-=== SEV Simple hreflang ===
+=== Simple hreflang ===
 Contributors: hfranz
 Tags: hreflang, seo, multilingual, alternate, navigation
 Requires at least: 6.0
@@ -12,7 +12,7 @@ Adds hreflang alternates for pages, posts, and categories and outputs them corre
 
 == Description ==
 
-SEV Simple hreflang adds a field to pages, posts, and categories where you can enter any number of alternate-language versions (hreflang + URL). The plugin automatically outputs these as `<link rel="alternate" hreflang="…">` tags in the `<head>` of the corresponding view — including a self-referencing link to the page itself, as recommended by Google.
+Simple hreflang adds a field to pages, posts, and categories where you can enter any number of alternate-language versions (hreflang + URL). The plugin automatically outputs these as `<link rel="alternate" hreflang="…">` tags in the `<head>` of the corresponding view — including a self-referencing link to the page itself, as recommended by Google.
 
 **Why no block for the hreflang tags themselves?**
 

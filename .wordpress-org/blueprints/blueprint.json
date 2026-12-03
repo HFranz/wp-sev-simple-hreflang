@@ -13,7 +13,7 @@
 		{
 			"step": "setSiteOptions",
 			"options": {
-				"blogname": "SEV Simple hreflang — Demo",
+				"blogname": "Simple hreflang — Demo",
 				"permalink_structure": "/%postname%/"
 			}
 		},
