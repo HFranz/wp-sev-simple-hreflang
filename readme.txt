@@ -12,7 +12,11 @@ Adds hreflang alternates for pages, posts, and categories and outputs them corre
 
 == Description ==
 
-Simple hreflang adds a field to pages, posts, and categories where you can enter any number of alternate-language versions (hreflang + URL). The plugin automatically outputs these as `<link rel="alternate" hreflang="…">` tags in the `<head>` of the corresponding view — including a self-referencing link to the page itself, as recommended by Google.
+Simple hreflang makes your multilingual WordPress website ready for international search engines. The plugin clearly identifies your language versions, helping search engines understand which pages belong together. This makes it easier for visitors to find the right language version, providing a better user experience and improving your international search visibility.
+
+**How it works**
+
+For each page, post, and category, you enter its alternate-language versions — as many as you need, each as an hreflang code and URL (e.g. `en-US` and `https://example.com/en/about/`). Simple hreflang then outputs them as `<link rel="alternate" hreflang="…">` tags in the `<head>` of that page, including the self-referencing link to the page itself that Google recommends.
 
 **Why no block for the hreflang tags themselves?**
 
@@ -20,7 +24,7 @@ hreflang annotations are only evaluated by search engines in the `<head>` (or vi
 
 **Language Link block for the Navigation block**
 
-For block themes, the plugin also adds a "hreflang Language Link" block that can be inserted inside the Navigation block. Set the target language (e.g. `en-US`) and the block links to the current page's hreflang alternate for that language. If the current page has no matching alternate, the menu item is left out of the navigation entirely — not just hidden.
+Your visitors benefit from the same data: for block themes, the plugin adds a "hreflang Language Link" block that can be inserted inside the Navigation block. Set the target language (e.g. `en-US`) and the block links to the current page's hreflang alternate for that language. If the current page has no matching alternate, the menu item is left out of the navigation entirely — not just hidden.
 
 **Features**
 
