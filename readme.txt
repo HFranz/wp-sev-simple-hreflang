@@ -8,11 +8,11 @@ Stable tag: 1.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds hreflang alternates for pages, posts, and categories and outputs them correctly in the page head — including a self-referencing link.
+Connect the language versions of your WordPress site. Add hreflang alternates to pages, posts and categories and let search engines do the rest.
 
 == Description ==
 
-Simple hreflang makes your multilingual WordPress website ready for international search engines. The plugin clearly identifies your language versions, helping search engines understand which pages belong together. This makes it easier for visitors to find the right language version, providing a better user experience and improving your international search visibility.
+**Simple hreflang** makes your multilingual WordPress website ready for international search engines. The plugin clearly identifies your language versions, helping search engines understand which pages belong together. This makes it easier for visitors to find the right language version, providing a better user experience and improving your international search visibility.
 
 **How it works**
 
