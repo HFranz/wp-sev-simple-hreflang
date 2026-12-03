@@ -24,8 +24,10 @@ For each page, post, and category, you enter its alternate-language versions —
 * Dedicated form field when adding/editing categories (there's no block editor there).
 * Also supports the static "Posts page" (Settings > Reading).
 * Automatic self-referencing hreflang link, based on the site's language.
-* Language Link block for the Navigation block, shown only where a translation exists.
+* Language Link block for the Navigation block, shown only where a translation exists — with optional custom label, icon (e.g. a flag emoji), and tooltip.
+* Prevents duplicate tags if the page's own language is accidentally entered as an alternate.
 * No settings, no external calls — just activate it.
+* Clean code and clean uninstall.
 
 **Why no block for the hreflang tags themselves?**
 
@@ -33,7 +35,7 @@ hreflang annotations are only evaluated by search engines in the `<head>` (or vi
 
 **Language Link block for the Navigation block**
 
-Your visitors benefit from the same data: for block themes, the plugin adds a "hreflang Language Link" block that can be inserted inside the Navigation block. Set the target language (e.g. `en-US`) and the block links to the current page's hreflang alternate for that language. If the current page has no matching alternate, the menu item is left out of the navigation entirely — not just hidden.
+Your visitors benefit from the same data: for block themes, the plugin adds a "hreflang Language Link" block that can be inserted inside the Navigation block. Set the target language (e.g. `en-US`) and the block links to the current page's hreflang alternate for that language. Optionally, give it a custom label (e.g. "English" instead of `en-US`), an icon, and a tooltip. If the current page has no matching alternate, the menu item is left out of the navigation entirely — not just hidden.
 
 **Multisite**
 
@@ -55,6 +57,18 @@ There deliberately isn't one. hreflang tags must live in `<head>`, not in the co
 
 Yes, if your theme is a block theme. Add the "hreflang Language Link" block inside the Navigation block, set the target hreflang code (e.g. `en-US`), and it links to the current page's matching alternate. Pages without a matching alternate simply don't show that menu item.
 
+= Do I have to enter the alternates on every language version? =
+
+Yes. Search engines only trust hreflang annotations that are confirmed in both directions: if your German page points to the English page, the English page must also point back to the German one. Simple hreflang does not add these return links automatically, so enter the alternates on each language version of the page.
+
+= Which content types are supported? =
+
+Pages, posts, and categories, including a static front page and the static "Posts page". Custom post types (e.g. WooCommerce products), tags, and a front page showing your latest posts are not supported.
+
+= Where does the language of the self-referencing link come from? =
+
+From the site language in Settings > General (e.g. `de-DE`). It can't be changed in the plugin, so if you need a different code for the current site (e.g. `de-AT`), adjust the site language accordingly.
+
 = Does this work with WPML/Polylang? =
 
 The plugin works independently of multilingual plugins and manages hreflang values manually per page/post/category. If WPML or Polylang is active and already outputs hreflang, you may end up with duplicate tags — in that case, please use only one of the two solutions.
@@ -66,6 +80,10 @@ Yes — the hreflang field is a free-text field, so `x-default` can be entered d
 = Does this work on Multisite? =
 
 Yes. The plugin can be network-activated or activated per site; each site manages its own hreflang data independently.
+
+= What happens to my data when I delete the plugin? =
+
+Deactivating the plugin keeps your hreflang data, so nothing is lost if you reactivate it. Deleting the plugin removes all hreflang data it stored for pages, posts, and categories — on a multisite network, on every site. No other data is touched.
 
 == Screenshots ==
 
