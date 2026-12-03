@@ -16,14 +16,16 @@ Simple hreflang makes your multilingual WordPress website ready for internationa
 
 **How it works**
 
-For each page, post, and category, you enter its alternate-language versions — as many as you need, each as an hreflang code and URL (e.g. `en-US` and `https://example.com/en/about/`). Simple hreflang then outputs them as `<link rel="alternate" hreflang="…">` tags in the `<head>` of that page, including the self-referencing link to the page itself that Google recommends.
+For each page, post, and category, you enter its alternate-language versions — as many as you need, each as an hreflang code and URL (e.g. `en-US` and `https://example.com/en/about/`). Simple hreflang then outputs them as `<link rel="alternate" hreflang="…">` tags in the `<head>` of that page, including the self-referencing link to the page itself that Google recommends. Custom post types and other taxonomies can be enabled with a filter.
 
 **Features**
 
 * Sidebar panel in the block editor for pages and posts.
 * Dedicated form field when adding/editing categories (there's no block editor there).
 * Also supports the static "Posts page" (Settings > Reading).
-* Automatic self-referencing hreflang link, based on the site's language.
+* Custom post types (e.g. WooCommerce products) and taxonomies (e.g. tags) can be enabled via filter — with a meta box for post types that use the classic editor.
+* Validates hreflang codes against ISO 639-1, ISO 15924, and ISO 3166-1: typos like `en-UK` get a warning in the editor and are never output, and spellings like `en_us` are corrected to `en-US`.
+* Automatic self-referencing hreflang link, based on the site's language — output only when the page actually has alternates.
 * Language Link block for the Navigation block, shown only where a translation exists — with optional custom label, icon (e.g. a flag emoji), and tooltip.
 * Prevents duplicate tags if the page's own language is accidentally entered as an alternate.
 * No settings, no external calls — just activate it.
@@ -45,7 +47,7 @@ The plugin is fully multisite-compatible. It can be network-activated (active on
 
 1. Upload the `sev-simple-hreflang` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the "Plugins" menu in WordPress.
-3. When editing a page/post: open the sidebar, expand the "hreflang (alternate language versions)" panel. For categories: the field is directly in the form.
+3. When editing a page/post: open the sidebar, expand the "hreflang (alternate language versions)" panel. For categories: the field is directly in the form. For post types using the classic editor: the field is in a meta box below the content.
 
 == Frequently Asked Questions ==
 
@@ -63,11 +65,25 @@ Yes. Search engines only trust hreflang annotations that are confirmed in both d
 
 = Which content types are supported? =
 
-Pages, posts, and categories, including a static front page and the static "Posts page". Custom post types (e.g. WooCommerce products), tags, and a front page showing your latest posts are not supported.
+Out of the box: pages, posts, and categories, including a static front page and the static "Posts page". A front page showing your latest posts is not supported.
+
+Custom post types and other taxonomies can be enabled with two filters, e.g. in your theme's `functions.php`:
+
+`add_filter( 'sev_simple_hreflang_post_types', fn( $types ) => array_merge( $types, array( 'product' ) ) );`
+
+`add_filter( 'sev_simple_hreflang_taxonomies', fn( $taxonomies ) => array_merge( $taxonomies, array( 'post_tag', 'product_cat' ) ) );`
+
+Post types edited in the block editor get the sidebar panel, post types using the classic editor (such as WooCommerce products) get a meta box below the content.
+
+= Which hreflang codes are valid? =
+
+A language code according to ISO 639-1 (`en`), optionally followed by a country code according to ISO 3166-1 alpha-2 (`en-GB`) and/or a script according to ISO 15924 (`zh-Hant`, `zh-Hant-TW`), or `x-default`. The editor warns you about invalid codes such as `en-UK` (the correct code is `en-GB`) or `english`; these entries are saved but not output. Different spellings such as `en_us` are corrected to `en-US` automatically.
 
 = Where does the language of the self-referencing link come from? =
 
-From the site language in Settings > General (e.g. `de-DE`). It can't be changed in the plugin, so if you need a different code for the current site (e.g. `de-AT`), adjust the site language accordingly.
+From the site language in Settings > General (e.g. `de-DE`). Variants like "Deutsch (Sie)" (`de-DE-formal`) are output as the plain language code (`de-DE`). The code can't be changed in the plugin, so if you need a different one for the current site (e.g. `de-AT`), adjust the site language accordingly.
+
+The self-referencing link is only output on pages that have at least one alternate; on its own, it would carry no information.
 
 = Does this work with WPML/Polylang? =
 
@@ -75,7 +91,7 @@ The plugin works independently of multilingual plugins and manages hreflang valu
 
 = Is x-default supported? =
 
-Yes — the hreflang field is a free-text field, so `x-default` can be entered directly.
+Yes — just enter `x-default` as the hreflang code.
 
 = Does this work on Multisite? =
 

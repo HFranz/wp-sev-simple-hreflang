@@ -33,6 +33,14 @@ function do_action( string $tag, mixed ...$args ): void {
 	}
 }
 
+function add_filter( string $tag, callable $callback, int $priority = 10, int $accepted_args = 1 ): bool {
+	return true;
+}
+
+function apply_filters( string $tag, mixed $value, mixed ...$args ): mixed {
+	return Fixtures::$filters[ $tag ] ?? $value;
+}
+
 // ---------------------------------------------------------------------------
 // WP core classes
 // ---------------------------------------------------------------------------
@@ -51,9 +59,11 @@ class WP_Error {
 
 class WP_Term {
 	public int $term_id;
+	public string $taxonomy;
 
-	public function __construct( int $term_id ) {
-		$this->term_id = $term_id;
+	public function __construct( int $term_id, string $taxonomy = 'category' ) {
+		$this->term_id  = $term_id;
+		$this->taxonomy = $taxonomy;
 	}
 }
 
@@ -127,8 +137,30 @@ function wp_verify_nonce( string $nonce, string $action = '-1' ): bool {
 	return Fixtures::$nonceIsValid;
 }
 
-function current_user_can( string $cap ): bool {
+function current_user_can( string $cap, mixed ...$args ): bool {
 	return Fixtures::$currentUserCapabilities[ $cap ] ?? false;
+}
+
+function post_type_exists( string $post_type ): bool {
+	return in_array( $post_type, Fixtures::$existingPostTypes, true );
+}
+
+function taxonomy_exists( string $taxonomy ): bool {
+	return in_array( $taxonomy, Fixtures::$existingTaxonomies, true );
+}
+
+function get_post_type( int $post_id ): string|false {
+	return Fixtures::$postTypes[ $post_id ] ?? false;
+}
+
+function update_post_meta( int $post_id, string $key, mixed $value ): bool {
+	Fixtures::$postMeta[ $post_id ][ $key ] = $value;
+	return true;
+}
+
+function delete_post_meta( int $post_id, string $key ): bool {
+	unset( Fixtures::$postMeta[ $post_id ][ $key ] );
+	return true;
 }
 
 function get_term_meta( int $term_id, string $key, bool $single = false ): mixed {
@@ -173,11 +205,24 @@ function is_category(): bool {
 	return Fixtures::$isCategory;
 }
 
+function is_tag(): bool {
+	return Fixtures::$isTag;
+}
+
+function is_tax(): bool {
+	return Fixtures::$isTax;
+}
+
+function get_queried_object(): mixed {
+	return Fixtures::$queriedObject;
+}
+
 function get_option( string $name, mixed $default = false ): mixed {
 	return Fixtures::$options[ $name ] ?? $default;
 }
 
-function get_term_link( int $term_id, string $taxonomy = '' ): string|WP_Error {
+function get_term_link( WP_Term|int $term, string $taxonomy = '' ): string|WP_Error {
+	$term_id = $term instanceof WP_Term ? $term->term_id : $term;
 	return Fixtures::$termLinks[ $term_id ] ?? new WP_Error( 'invalid_term', 'Invalid term.' );
 }
 
@@ -240,6 +285,17 @@ class Fixtures {
 	public static bool $isHome = false;
 	public static bool $isFrontPage = false;
 	public static bool $isCategory = false;
+	public static bool $isTag = false;
+	public static bool $isTax = false;
+	public static mixed $queriedObject = null;
+	/** @var array<string, mixed> apply_filters() overrides, keyed by hook name. */
+	public static array $filters = array();
+	/** @var string[] post_type_exists() store. */
+	public static array $existingPostTypes = array( 'post', 'page' );
+	/** @var string[] taxonomy_exists() store. */
+	public static array $existingTaxonomies = array( 'category', 'post_tag' );
+	/** @var array<int, string> get_post_type() store, keyed by post ID. */
+	public static array $postTypes = array();
 	/** @var array<string, mixed> get_option() store. */
 	public static array $options = array();
 	/** @var array<int, string|WP_Error> get_term_link() store, keyed by term ID. */
@@ -264,6 +320,13 @@ class Fixtures {
 		self::$isHome = false;
 		self::$isFrontPage = false;
 		self::$isCategory = false;
+		self::$isTag = false;
+		self::$isTax = false;
+		self::$queriedObject = null;
+		self::$filters = array();
+		self::$existingPostTypes = array( 'post', 'page' );
+		self::$existingTaxonomies = array( 'category', 'post_tag' );
+		self::$postTypes = array();
 		self::$options = array();
 		self::$termLinks = array();
 		self::$bloginfo = array();
@@ -276,5 +339,6 @@ class Fixtures {
 // tests, which call the plugin's functions directly instead)
 // ---------------------------------------------------------------------------
 
+require_once dirname( __DIR__ ) . '/includes/hreflang-codes.php';
 require_once dirname( __DIR__ ) . '/includes/hreflang.php';
 require_once dirname( __DIR__ ) . '/includes/navigation-block.php';

@@ -21,6 +21,7 @@ define( 'SEV_SIMPLE_HREFLANG_FILE', __FILE__ );
 define( 'SEV_SIMPLE_HREFLANG_URL', plugin_dir_url( __FILE__ ) );
 define( 'SEV_SIMPLE_HREFLANG_PATH', plugin_dir_path( __FILE__ ) );
 
+require_once SEV_SIMPLE_HREFLANG_PATH . 'includes/hreflang-codes.php';
 require_once SEV_SIMPLE_HREFLANG_PATH . 'includes/hreflang.php';
 require_once SEV_SIMPLE_HREFLANG_PATH . 'includes/navigation-block.php';
 require_once SEV_SIMPLE_HREFLANG_PATH . 'includes/admin.php';

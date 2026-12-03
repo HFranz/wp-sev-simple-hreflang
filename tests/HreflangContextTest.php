@@ -77,7 +77,7 @@ final class HreflangContextTest extends TestCase {
 
 	public function test_resolves_url_and_alternates_for_a_category_archive(): void {
 		Fixtures::$isCategory = true;
-		Fixtures::$queriedObjectId = 5;
+		Fixtures::$queriedObject = new WP_Term( 5 );
 		Fixtures::$termLinks[5] = 'https://example.com/category/news/';
 		Fixtures::$termMeta[5]['hreflang_alternates'] = array(
 			array(
@@ -94,7 +94,7 @@ final class HreflangContextTest extends TestCase {
 
 	public function test_category_archive_with_broken_term_link_returns_null(): void {
 		Fixtures::$isCategory = true;
-		Fixtures::$queriedObjectId = 5;
+		Fixtures::$queriedObject = new WP_Term( 5 );
 		// No entry in Fixtures::$termLinks -> get_term_link() stub returns a WP_Error.
 
 		$this->assertNull( sevmatic_hreflang_get_current_context() );
@@ -110,5 +110,57 @@ final class HreflangContextTest extends TestCase {
 		$context = sevmatic_hreflang_get_current_context();
 
 		$this->assertSame( array(), $context['alternates'] );
+	}
+
+	public function test_ignores_a_tag_archive_by_default(): void {
+		Fixtures::$isTag = true;
+		Fixtures::$queriedObject = new WP_Term( 9, 'post_tag' );
+		Fixtures::$termLinks[9] = 'https://example.com/tag/news/';
+
+		$this->assertNull( sevmatic_hreflang_get_current_context() );
+	}
+
+	public function test_resolves_a_tag_archive_once_post_tag_is_enabled_via_filter(): void {
+		Fixtures::$filters['sev_simple_hreflang_taxonomies'] = array( 'category', 'post_tag' );
+		Fixtures::$isTag = true;
+		Fixtures::$queriedObject = new WP_Term( 9, 'post_tag' );
+		Fixtures::$termLinks[9] = 'https://example.com/tag/news/';
+		Fixtures::$termMeta[9]['hreflang_alternates'] = array(
+			array( 'hreflang' => 'en', 'href' => 'https://example.com/en/tag/news/' ),
+		);
+
+		$context = sevmatic_hreflang_get_current_context();
+
+		$this->assertSame( 'https://example.com/tag/news/', $context['url'] );
+		$this->assertSame( 'en', $context['alternates'][0]['hreflang'] );
+	}
+
+	public function test_ignores_a_custom_post_type_by_default(): void {
+		Fixtures::$existingPostTypes[] = 'product';
+		Fixtures::$isSingular = true;
+		Fixtures::$queriedPostType = 'product';
+		Fixtures::$queriedObjectId = 3;
+		Fixtures::$permalinks[3] = 'https://example.com/product/shirt/';
+
+		$this->assertNull( sevmatic_hreflang_get_current_context() );
+	}
+
+	public function test_resolves_a_custom_post_type_once_enabled_via_filter(): void {
+		Fixtures::$existingPostTypes[] = 'product';
+		Fixtures::$filters['sev_simple_hreflang_post_types'] = array( 'post', 'page', 'product' );
+		Fixtures::$isSingular = true;
+		Fixtures::$queriedPostType = 'product';
+		Fixtures::$queriedObjectId = 3;
+		Fixtures::$permalinks[3] = 'https://example.com/product/shirt/';
+
+		$this->assertSame( 'https://example.com/product/shirt/', sevmatic_hreflang_get_current_context()['url'] );
+	}
+
+	public function test_enabled_post_types_and_taxonomies_skip_unregistered_ones(): void {
+		Fixtures::$filters['sev_simple_hreflang_post_types'] = array( 'page', 'does-not-exist', 'page' );
+		Fixtures::$filters['sev_simple_hreflang_taxonomies'] = array( 'nope', 'category' );
+
+		$this->assertSame( array( 'page' ), sevmatic_hreflang_post_types() );
+		$this->assertSame( array( 'category' ), sevmatic_hreflang_taxonomies() );
 	}
 }

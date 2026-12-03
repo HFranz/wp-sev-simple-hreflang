@@ -59,6 +59,7 @@
 						el( TextControl, {
 							label: __( 'hreflang', 'sev-simple-hreflang' ),
 							placeholder: 'en-US',
+							help: window.sevSimpleHreflang.hint( row.hreflang ),
 							value: row.hreflang || '',
 							onChange: function ( value ) {
 								updateRow( index, 'hreflang', value );
