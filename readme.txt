@@ -4,7 +4,7 @@ Tags: hreflang, seo, multilingual, alternate, navigation
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,15 @@ Deactivating the plugin keeps your hreflang data, so nothing is lost if you reac
 2. The "hreflang Language Link" block in the block inserter, ready to be added to the Navigation block.
 
 == Changelog ==
+
+= 1.5.0 =
+* Rename the plugin to "Simple hreflang".
+* Support custom post types and taxonomies via the new `sev_simple_hreflang_post_types` and `sev_simple_hreflang_taxonomies` filters, with a meta box for post types that use the classic editor (e.g. WooCommerce products).
+* Validate hreflang codes against ISO 639-1, ISO 15924, and ISO 3166-1: invalid codes (e.g. `en-UK`) show a warning in the editor and are no longer output; spellings like `en_us` are corrected to `en-US` on save.
+* Only output the self-referencing hreflang link when the page has at least one alternate.
+* Output locale variants such as `de-DE-formal` as a valid code (`de-DE`) in the self-referencing link.
+* Fix newly added rows in the category form overwriting existing ones after a row was removed.
+* Rewrite the readme description and document limitations in the FAQ.
 
 = 1.4.0 =
 * Add "Support" and star-rating links to the plugin's row on the Plugins list page.
