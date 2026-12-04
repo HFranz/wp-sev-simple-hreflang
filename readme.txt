@@ -4,7 +4,7 @@ Tags: hreflang, seo, multilingual, alternate, navigation
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,10 @@ Deactivating the plugin keeps your hreflang data, so nothing is lost if you reac
 2. The "hreflang Language Link" block in the block inserter, ready to be added to the Navigation block.
 
 == Changelog ==
+
+= 1.6.1 =
+* Fix the Language Link block not being offered in the Navigation block when the menu is part of a template part (e.g. the header) or a pattern.
+* Keep the Language Link block's settings editable inside template parts and patterns.
 
 = 1.6.0 =
 * Language Link block: a language code like `en` now also matches regional alternates such as `en-US` or `en-GB`. An exact match always wins; if there are several regional matches, the first one is used.
