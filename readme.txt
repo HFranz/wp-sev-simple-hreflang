@@ -57,7 +57,7 @@ There deliberately isn't one. hreflang tags must live in `<head>`, not in the co
 
 = Can I add a language switcher to my navigation menu? =
 
-Yes, if your theme is a block theme. Add the "hreflang Language Link" block inside the Navigation block, set the target hreflang code (e.g. `en-US`), and it links to the current page's matching alternate. Pages without a matching alternate simply don't show that menu item.
+Yes, if your theme is a block theme. Add the "hreflang Language Link" block inside the Navigation block, set the target hreflang code, and it links to the current page's matching alternate. A language code like `en` links to any English version (`en-US`, `en-GB`, …), a full code like `en-US` only to that one; an exact match always wins. Pages without a matching alternate simply don't show that menu item.
 
 = Do I have to enter the alternates on every language version? =
 

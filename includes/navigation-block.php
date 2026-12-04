@@ -40,27 +40,66 @@ add_action(
 );
 
 /**
- * Finds the href of the alternate matching a given hreflang code.
+ * Finds the alternate matching a given hreflang code.
+ *
+ * An exact match wins ("en-US" for "en-US"). Otherwise, a shorter target
+ * also matches more specific codes, so "en" finds "en-US" or "en-GB" and
+ * "zh-Hant" finds "zh-Hant-TW"; if there are several, the first one in the
+ * list is taken. Comparison ignores case and accepts "_" as separator.
  *
  * @param array  $alternates      List of ['hreflang' => string, 'href' => string].
- * @param string $target_hreflang The hreflang code to look for, e.g. "en-US".
+ * @param string $target_hreflang The hreflang code to look for, e.g. "en" or "en-US".
+ * @return array{hreflang: string, href: string}|null
  */
-function sevmatic_hreflang_find_alternate_href( array $alternates, string $target_hreflang ): ?string {
-	if ( '' === $target_hreflang ) {
+function sevmatic_hreflang_find_alternate( array $alternates, string $target_hreflang ): ?array {
+	$target = sevmatic_hreflang_comparable_code( $target_hreflang );
+
+	if ( '' === $target ) {
 		return null;
 	}
+
+	$prefix_match = null;
 
 	foreach ( $alternates as $alternate ) {
 		if ( empty( $alternate['hreflang'] ) || empty( $alternate['href'] ) ) {
 			continue;
 		}
 
-		if ( 0 === strcasecmp( $alternate['hreflang'], $target_hreflang ) ) {
-			return $alternate['href'];
+		$code = sevmatic_hreflang_comparable_code( (string) $alternate['hreflang'] );
+
+		if ( $code === $target ) {
+			return $alternate;
+		}
+
+		// "x-default" isn't a language, so it only ever matches exactly.
+		if ( null === $prefix_match && 'x-default' !== $code && 0 === strpos( $code, $target . '-' ) ) {
+			$prefix_match = $alternate;
 		}
 	}
 
-	return null;
+	return $prefix_match;
+}
+
+/**
+ * Finds the href of the alternate matching a given hreflang code; see
+ * sevmatic_hreflang_find_alternate() for the matching rules.
+ *
+ * @param array  $alternates      List of ['hreflang' => string, 'href' => string].
+ * @param string $target_hreflang The hreflang code to look for, e.g. "en" or "en-US".
+ */
+function sevmatic_hreflang_find_alternate_href( array $alternates, string $target_hreflang ): ?string {
+	$alternate = sevmatic_hreflang_find_alternate( $alternates, $target_hreflang );
+
+	return null === $alternate ? null : $alternate['href'];
+}
+
+/**
+ * Lowercased hreflang code with "-" as the only separator, for comparisons.
+ *
+ * @param string $code The hreflang code.
+ */
+function sevmatic_hreflang_comparable_code( string $code ): string {
+	return strtolower( str_replace( '_', '-', trim( $code ) ) );
 }
 
 /**
@@ -83,9 +122,9 @@ function sevmatic_hreflang_render_language_link( array $attributes ): string {
 		return '';
 	}
 
-	$href = sevmatic_hreflang_find_alternate_href( $context['alternates'], $target_hreflang );
+	$alternate = sevmatic_hreflang_find_alternate( $context['alternates'], $target_hreflang );
 
-	if ( null === $href ) {
+	if ( null === $alternate ) {
 		return '';
 	}
 
@@ -106,8 +145,9 @@ function sevmatic_hreflang_render_language_link( array $attributes ): string {
 	return sprintf(
 		'<li %1$s><a class="wp-block-navigation-item__content" href="%2$s" hreflang="%3$s"%6$s>%4$s<span class="wp-block-navigation-item__label">%5$s</span></a></li>',
 		$wrapper_attributes,
-		esc_url( $href ),
-		esc_attr( $target_hreflang ),
+		esc_url( $alternate['href'] ),
+		// The language of the linked page, e.g. "en-US" even if the block targets just "en".
+		esc_attr( sevmatic_hreflang_normalize_code( (string) $alternate['hreflang'] ) ?? $alternate['hreflang'] ),
 		$icon_html,
 		esc_html( $label ),
 		$tooltip_html

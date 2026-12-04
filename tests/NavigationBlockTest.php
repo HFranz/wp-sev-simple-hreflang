@@ -163,4 +163,64 @@ final class NavigationBlockTest extends TestCase {
 
 		$this->assertStringContainsString( '<span class="wp-block-navigation-item__label">en-US</span>', $output );
 	}
+
+	public function test_find_alternate_href_matches_a_language_only_target_to_a_regional_code(): void {
+		$alternates = array(
+			array( 'hreflang' => 'fr-FR', 'href' => 'https://example.com/fr/' ),
+			array( 'hreflang' => 'en-US', 'href' => 'https://example.com/en/' ),
+		);
+
+		$this->assertSame( 'https://example.com/en/', sevmatic_hreflang_find_alternate_href( $alternates, 'en' ) );
+	}
+
+	public function test_find_alternate_href_prefers_an_exact_match_over_an_earlier_regional_one(): void {
+		$alternates = array(
+			array( 'hreflang' => 'en-GB', 'href' => 'https://example.com/en-gb/' ),
+			array( 'hreflang' => 'en', 'href' => 'https://example.com/en/' ),
+		);
+
+		$this->assertSame( 'https://example.com/en/', sevmatic_hreflang_find_alternate_href( $alternates, 'en' ) );
+	}
+
+	public function test_find_alternate_href_takes_the_first_of_several_regional_matches(): void {
+		$alternates = array(
+			array( 'hreflang' => 'en-GB', 'href' => 'https://example.com/en-gb/' ),
+			array( 'hreflang' => 'en-US', 'href' => 'https://example.com/en-us/' ),
+		);
+
+		$this->assertSame( 'https://example.com/en-gb/', sevmatic_hreflang_find_alternate_href( $alternates, 'en' ) );
+	}
+
+	public function test_find_alternate_href_does_not_match_a_more_specific_target_to_a_broader_code(): void {
+		$alternates = array(
+			array( 'hreflang' => 'en', 'href' => 'https://example.com/en/' ),
+		);
+
+		$this->assertNull( sevmatic_hreflang_find_alternate_href( $alternates, 'en-US' ) );
+	}
+
+	public function test_find_alternate_href_only_matches_x_default_exactly(): void {
+		$alternates = array(
+			array( 'hreflang' => 'x-default', 'href' => 'https://example.com/' ),
+		);
+
+		$this->assertNull( sevmatic_hreflang_find_alternate_href( $alternates, 'x' ) );
+	}
+
+	public function test_render_language_link_uses_the_matched_code_as_the_link_hreflang(): void {
+		Fixtures::$isSingular = true;
+		Fixtures::$queriedPostType = 'page';
+		Fixtures::$queriedObjectId = 42;
+		Fixtures::$permalinks[42] = 'https://example.com/imprint/';
+		Fixtures::$postMeta[42]['hreflang_alternates'] = array(
+			array( 'hreflang' => 'en-US', 'href' => 'https://example.com/en/imprint/' ),
+		);
+
+		$output = sevmatic_hreflang_render_language_link( array( 'hreflang' => 'en', 'label' => 'English' ) );
+
+		$this->assertSame(
+			'<li class="wp-block-navigation-item"><a class="wp-block-navigation-item__content" href="https://example.com/en/imprint/" hreflang="en-US"><span class="wp-block-navigation-item__label">English</span></a></li>',
+			$output
+		);
+	}
 }

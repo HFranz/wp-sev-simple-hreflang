@@ -58,7 +58,7 @@
 					el( TextControl, {
 						label: __( 'Target hreflang code', 'sev-simple-hreflang' ),
 						placeholder: 'en-US',
-						help: __( 'This item only appears on pages that have a matching hreflang alternate.', 'sev-simple-hreflang' ),
+						help: __( 'A language code like "en" links to any English version (en-US, en-GB, …); a full code like "en-US" only to that one. This item only appears on pages that have a matching hreflang alternate.', 'sev-simple-hreflang' ),
 						value: attributes.hreflang,
 						onChange: function ( value ) {
 							setAttributes( { hreflang: value } );
