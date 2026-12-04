@@ -1,42 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E3A5F"/>
-      <stop offset="100%" stop-color="#0F6E5C"/>
+    <linearGradient id="sh-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1A2E"/>
+      <stop offset="0.55" stop-color="#0C2A3A"/>
+      <stop offset="1" stop-color="#0B3B36"/>
     </linearGradient>
-    <linearGradient id="tagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#D9F2EC"/>
+    <radialGradient id="sh-glow-teal" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#14B8A6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#14B8A6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sh-glow-blue" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3B82F6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sh-line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#93C5FD"/>
     </linearGradient>
+    <clipPath id="sh-clip">
+      <rect width="256" height="256" rx="56"/>
+    </clipPath>
   </defs>
 
-  <!-- Background -->
-  <rect width="128" height="128" rx="22" fill="url(#bg)"/>
-
-  <!-- Globe -->
-  <g transform="translate(64,58)" fill="none" stroke="#EAF6F3" stroke-width="2.6" opacity="0.9">
-    <circle r="30"/>
-    <ellipse rx="13" ry="30"/>
-    <ellipse rx="30" ry="13"/>
-    <line x1="-30" y1="0" x2="30" y2="0"/>
+  <g clip-path="url(#sh-clip)">
+    <rect width="256" height="256" fill="url(#sh-bg)"/>
+    <circle cx="230" cy="20" r="180" fill="url(#sh-glow-teal)"/>
+    <circle cx="10" cy="250" r="170" fill="url(#sh-glow-blue)"/>
   </g>
 
-  <!-- Two language tags linked, representing hreflang -->
-  <g>
-    <!-- left tag -->
-    <g transform="translate(20,88) rotate(-8)">
-      <path d="M0 0 H26 L34 8 L26 16 H0 Z" fill="url(#tagGrad)" stroke="#0F6E5C" stroke-width="1.5"/>
-      <circle cx="8" cy="8" r="2.6" fill="#0F6E5C"/>
-      <text x="16" y="12" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#0F6E5C" text-anchor="middle">EN</text>
-    </g>
-    <!-- right tag -->
-    <g transform="translate(74,88) rotate(8)">
-      <path d="M34 0 H8 L0 8 L8 16 H34 Z" fill="url(#tagGrad)" stroke="#0F6E5C" stroke-width="1.5"/>
-      <circle cx="26" cy="8" r="2.6" fill="#0F6E5C"/>
-      <text x="18" y="12" font-family="Arial, sans-serif" font-size="9" font-weight="700" fill="#0F6E5C" text-anchor="middle">DE</text>
-    </g>
-    <!-- link between tags -->
-    <path d="M54 96 L74 96" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-    <circle cx="64" cy="96" r="5" fill="#FFC857"/>
+  <!-- Orbit (back half, behind the globe) -->
+  <g transform="rotate(-24 128 128)">
+    <path d="M28 128 A100 34 0 0 1 228 128" fill="none" stroke="#FFC857" stroke-opacity="0.45" stroke-width="6"/>
+  </g>
+
+  <!-- Globe -->
+  <g fill="none" stroke="url(#sh-line)" stroke-width="10" stroke-linecap="round">
+    <circle cx="128" cy="128" r="62"/>
+    <ellipse cx="128" cy="128" rx="26" ry="62"/>
+    <path d="M66 128 H190"/>
+  </g>
+
+  <!-- Orbit (front half) with two linked language nodes -->
+  <g transform="rotate(-24 128 128)">
+    <path d="M228 128 A100 34 0 0 1 28 128" fill="none" stroke="#FFC857" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="28" cy="128" r="16" fill="#5EEAD4" stroke="#0C2A3A" stroke-width="6"/>
+    <circle cx="228" cy="128" r="16" fill="#93C5FD" stroke="#0C2A3A" stroke-width="6"/>
   </g>
 </svg>
