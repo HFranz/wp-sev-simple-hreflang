@@ -11,19 +11,23 @@
 	"attributes": {
 		"hreflang": {
 			"type": "string",
-			"default": ""
+			"default": "",
+			"role": "content"
 		},
 		"label": {
 			"type": "string",
-			"default": ""
+			"default": "",
+			"role": "content"
 		},
 		"icon": {
 			"type": "string",
-			"default": ""
+			"default": "",
+			"role": "content"
 		},
 		"tooltip": {
 			"type": "string",
-			"default": ""
+			"default": "",
+			"role": "content"
 		}
 	},
 	"supports": {

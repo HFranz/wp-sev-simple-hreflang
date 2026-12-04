@@ -28,6 +28,10 @@
 	var __ = i18n.__;
 	var useBlockProps = blockEditor.useBlockProps;
 	var InspectorControls = blockEditor.InspectorControls;
+	// Missing before WordPress 6.4; the block then always uses the default inspector group.
+	var useBlockEditingMode = blockEditor.useBlockEditingMode || function () {
+		return 'default';
+	};
 	var PanelBody = components.PanelBody;
 	var TextControl = components.TextControl;
 
@@ -37,6 +41,11 @@
 		var blockProps = useBlockProps( { className: 'wp-block-navigation-item' } );
 		var label = attributes.label || attributes.hreflang || __( 'Language link', 'sev-simple-hreflang' );
 		var previewChildren = [];
+
+		// Inside template parts and patterns ("sections"), the editor runs
+		// blocks in content-only mode and only shows the "content" inspector
+		// group, so the settings have to go there to stay editable.
+		var inspectorGroup = 'contentOnly' === useBlockEditingMode() ? 'content' : undefined;
 
 		if ( attributes.icon ) {
 			previewChildren.push(
@@ -51,7 +60,7 @@
 			null,
 			el(
 				InspectorControls,
-				null,
+				inspectorGroup ? { group: inspectorGroup } : null,
 				el(
 					PanelBody,
 					{ title: __( 'hreflang settings', 'sev-simple-hreflang' ) },

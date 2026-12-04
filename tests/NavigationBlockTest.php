@@ -223,4 +223,14 @@ final class NavigationBlockTest extends TestCase {
 			$output
 		);
 	}
+
+	public function test_block_attributes_are_content_so_the_block_can_be_inserted_into_template_parts_and_patterns(): void {
+		// Inside "sections" (template parts, patterns) the editor only allows
+		// inserting blocks with at least one content attribute.
+		$block = json_decode( (string) file_get_contents( dirname( __DIR__ ) . '/blocks/language-link/block.json' ), true );
+
+		foreach ( array( 'hreflang', 'label', 'icon', 'tooltip' ) as $attribute ) {
+			$this->assertSame( 'content', $block['attributes'][ $attribute ]['role'] ?? null, $attribute );
+		}
+	}
 }
