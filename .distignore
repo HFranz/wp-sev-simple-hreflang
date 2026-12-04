@@ -13,3 +13,5 @@ composer.json
 composer.lock
 phpunit.xml.dist
 .phpunit.result.cache
+build
+scripts
